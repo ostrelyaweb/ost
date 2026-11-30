@@ -105,7 +105,11 @@
       "intro": "Za turističke djelatnosti i mala i srednja poduzeća iz Dubrovnika izrađujemo webove, provodimo SEO i održavamo postojeće stranice. Zajedno dogovaramo što trebate za objavu i što tim kasnije uređuje.",
       "meta_description": "Izrada web stranica, SEO i održavanje za turizam i poduzeća iz Dubrovnika. Višejezične stranice, uređivanje sadržaja i suradnja na daljinu.",
       "link_description": "Izrada web stranica, SEO i održavanje za turizam i poduzeća iz Dubrovnika. Višejezične stranice, uređivanje sadržaja i suradnja na daljinu.",
-      "modified": "2026-11-19",
+      "modified": "2026-11-30",
+      "audiences": [
+        ["Turizam i ugostiteljstvo", "Za smještaj, izlete, restorane i druge turističke usluge planiramo višejezične stranice ponude i jasan put do upita ili vanjskih rezervacija. Ilustrativni primjer: ako objekt već koristi vanjski rezervacijski servis, na stranici odvajamo izravan upit za duže boravke, grupe ili posebne zahtjeve od gumba koji gosta vodi na provjeru slobodnih termina u postojećem sustavu, a prije sezone možete sami osvježiti termine i upute."],
+        ["Mala i srednja poduzeća", "Za obrte i tvrtke slažemo stranice usluga, radove i kontakt za kupce. Možete naručiti novi web, doraditi postojeći ili dogovoriti samo SEO i održavanje."]
+      ],
       "local_note": ["Uskladite ponudu za domaće i strane kupce", "Dubrovački tim koji iznajmljuje prostor može prikazati kapacitete i postave na oba jezika, dok uslužna tvrtka može odvojiti reference i uvjete za različite vrste kupaca. Na primopredaji provjeravamo kako ažurirati podatak i kako njegova promjena izgleda na oba jezika."],
       "contact_brief": "Napišite trebate li novi web, portfolio, SEO ili održavanje. Dodajte postojeću adresu ako je imate, kome se obraćate i što želite postići."
     }

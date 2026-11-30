@@ -281,7 +281,7 @@ def city_web_main(root, offer, key, region, service_links, markets):
         )
     audiences = "".join(
         f'<div><h3>{escape(heading)}</h3><p>{escape(body)}</p></div>'
-        for heading, body in copy[offer["profile"]]
+        for heading, body in offer.get("audiences", copy[offer["profile"]])
     )
     local_heading, local_body = map(escape, offer["local_note"])
     price = "".join(f'<p>{escape(paragraph)}</p>' for paragraph in copy["cost"])
