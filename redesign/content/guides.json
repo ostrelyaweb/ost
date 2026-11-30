@@ -294,35 +294,71 @@
     "topic": "search",
     "published": "2026-11-12",
     "hr": {
-      "title": "Kako pripremiti web za citiranje u AI pretraživanju?",
-      "summary": "Za AI pretraživanje prvo provjerite može li sustav dohvatiti stranicu i može li čitatelj na njoj provjeriti odgovor. Na primjeru pitanja o cijeni weba pokazujemo što pretvara općenitu tvrdnju u upotrebljiv izvor i kako mjeriti stvarno citiranje.",
+      "title": "AI vidljivost weba · vodič za citate i poslovne upite",
+      "summary": "Kako provjeriti pristup crawlera, napisati odgovor koji kupac može koristiti i pratiti put od AI citata do upita. S primjerom troškova, radnim predloškom i planom za prvi mjesec.",
       "sections": [
         [
-          "Provjerite pravila sustava koji vas zanima",
-          "Za Googleove AI rezultate Google navodi iste temeljne uvjete kao za pretraživanje: stranica mora biti indeksirana i podobna za prikaz isječka. Za ChatGPT Search provjerite OAI-SearchBot prema OpenAI dokumentaciji. GPTBot je zaseban crawler s drugom namjenom. U Bingu se za podatke o citiranim stranicama i temama koristi AI Performance kad su podaci dostupni. Provjerite pravila na stvarnom članku i na servisu koji ga poslužuje."
+          "Krenite od pitanja zbog kojeg bi vas netko angažirao",
+          "Vlasnik malog hotela već koristi rezervacijski sustav. Želi novi web na tri jezika i pita može li zadržati postojeće rezervacije. Članak o tome da je digitalna prisutnost važna teško mu pomaže. Treba ustanoviti može li novi web otvoriti postojeći booking engine, kako će gost prijeći iz jednog sustava u drugi i tko provjerava jesu li datumi i jezici ispravno preneseni.\n\nZapišite deset takvih pitanja iz stvarnih razgovora s kupcima. Za svako dopišite koju odluku osoba pokušava donijeti, što već zna i koji bi joj dokaz pomogao. Primjerice, kupac održavanja pita tko kontrolira domenu i može li se vratiti sigurnosna kopija. Kupac novog weba pita što će ukupno platiti kroz dvije godine. Odaberite tri pitanja koja se ponavljaju i povežite svako s jednom postojećom stranicom."
         ],
         [
-          "Napravite odgovor s uvjetima i dokazom",
-          "Na pitanje koliko košta poslovni web odgovor „ovisi” ostavlja kupcu isti problem. Navedite primjer konkretnog opsega, odvojite jednokratni i mjesečni trošak, prikažite račun za 24 mjeseca i objasnite što se mijenja za drugi jezik. Kad koristite javni cjenik, navedite ponuđača, datum provjere i što cijena obuhvaća. Kad radite ilustraciju, to jasno označite. Tako drugi mogu citirati provjerljivu tvrdnju."
+          "Što zapravo pokušavate postići u AI pretraživanju",
+          "Zamislite tri odvojena ishoda. Sustav spomene naziv vaše tvrtke. Zatim vas možda preporuči kao izvođača. Ili uz objašnjenje prikaže poveznicu na vaš vodič. Svaki je ishod koristan za drugo pitanje. Tvrtka može biti spomenuta uz netočnu djelatnost. Vodič može biti citiran bez preporuke autora kao izvođača.\n\nZa početno mjerenje otvorite novu sesiju s uključenim pretraživanjem i postavite isto pitanje koje bi postavio kupac. Zapišite servis, datum, jezik, ciljano tržište, točno pitanje, preporučene tvrtke i citirane adrese. Ako sustav daje odgovor bez web-pretrage ili se zaustavi na prijavi, označite provjeru kao neizvršenu. Usporedba ima smisla kada znate što ste stvarno testirali."
         ],
         [
-          "Uredite stranicu za čitatelja koji dolazi iz odgovora",
-          "Ispod naslova dajte sažet odgovor. U odvojenim odjeljcima objasnite uvjete, iznimke i sljedeći korak. Uključite čitljivu tablicu kad je lakše usporediti stupce i povežite originalne izvore blizu relevantne tvrdnje ili u jasno označenom popisu. Ako screenshot pokazuje jedini dokaz, objasnite nalaz i kao tekst. Povežite vodič s odgovarajućom uslugom za čitatelja koji želi pomoć."
+          "Provjerite može li sustav pročitati baš taj članak",
+          "Otvorite članak u privatnom prozoru, bez korisničkog računa. Može li se pročitati cijeli odgovor? Ako glavni dio traži prijavu, klik kroz konfigurator ili prihvaćanje nekoliko dijaloga, pripremite javnu tekstualnu verziju objašnjenja na istoj temi.\n\nU preglednikovim alatima otvorite Network, ponovno učitajte članak i provjerite glavni dokument. Status 200 je prvi korak. Zatim otvorite izvorni HTML i potražite jednu rečenicu iz sredine teksta. Ako je nema, developer treba provjeriti što crawler dobiva i može li se sadržaj prikazati na poslužitelju. To što stranica koristi JavaScript samo po sebi ne utvrđuje problem.\n\nU Search Consoleu pregledajte točnu adresu kroz URL Inspection. Provjerite status indeksiranja, Googleov odabrani canonical i rezultat live testa. Live test pokazuje trenutačnu dostupnost. Indeksiranje provjerite u zasebnom izvještaju. Ako canonical vodi na drugu stranicu, prvo ustanovite je li to namjerno."
         ],
         [
-          "Provjerite dohvat i sve jezične varijante",
-          "Otvorite javnu adresu bez prijave. Provjerite status 200, vidljiv glavni sadržaj, canonical i pravila koja utječu na indeksiranje i isječke. Ako su hrvatski i engleski članak odvojeni, svaki treba imati svoju adresu i povezanu alternativu. Prioritet su pristup i kvalitetan sadržaj. Google navodi da za njegovu AI pretragu nisu potrebni posebna shema ni llms.txt."
+          "Robots.txt, AI crawler i Cloudflare mogu dati različite odgovore",
+          "Otvorite /robots.txt na svojoj domeni. Pravila vrijede za određene crawlere i putanje. OpenAI dokumentira OAI-SearchBot za pretraživanje i GPTBot za sadržaj koji može poslužiti treniranju. Te se postavke mogu zasebno uređivati. Perplexity za rezultate pretraživanja dokumentira PerplexityBot. Njihove službene dokumentacije povezane su na kraju vodiča.\n\nPrije promjene spremite postojeću datoteku i provjerite koje privatne putanje već štiti. Pravilo Allow za javni članak u robots.txt neće ukloniti blokadu u vatrozidu. Ako koristite Cloudflare, u sigurnosnim događajima potražite točnu putanju članka, vrijeme zahtjeva i izvršenu radnju. Tražite blokadu ili challenge za provjereni crawler.\n\nSamo naziv bota u User-Agent zaglavlju može se lažirati. Za iznimku koristite provjerene botove ili službene IP raspone i suzite je na potreban javni sadržaj. Nakon izmjene provjerite stvarni zahtjev. Poziv koji ste sami poslali s imenom bota služi dijagnostici pravila, a identitet tog zahtjeva ostaje vaš."
         ],
         [
-          "Mjerite citate, posjete i upite odvojeno",
-          "U Bing AI Performance pogledajte koje su stranice citirane i koje teme ili fraze izvještaj prikazuje. Citati mogu postojati bez posjeta. Analitika bilježi dio dolazaka s AI izvora kad je referer ili oznaka dostupna. Googleovi AI rezultati ulaze u agregirane podatke web pretrage u Search Consoleu. Za poslovnu odluku posebno pratite upite koji su došli do sandučića."
+          "Pročitajte izvore koje AI već koristi",
+          "Na tri početna pitanja otvorite sve citirane stranice. Za svaku zapišite koji dio kupčeve nedoumice rješava. Cjenik možda jasno prikazuje mjesečnu naknadu. Vodič konkurenta možda objašnjava što se događa pri raskidu ugovora. Dokumentacija proizvoda može odgovoriti na tehničko pitanje bolje od agencijske stranice.\n\nUsporedite taj odgovor s vlastitom stranicom. Pronađite mjesto na kojem već govorite o istoj temi i pitajte može li kupac iz tog teksta nešto izračunati, provjeriti ili odabrati. Ako odgovor postoji, zabilježite ga prije uređivanja. Ako nedostaje, dodajte objašnjenje u tu stranicu. Novi članak ima smisla kada pitanje traži zasebnu obradu.\n\nIz citata možemo vidjeti koji je izvor sustav upotrijebio u tom odgovoru. Zašto ga je odabrao ostaje hipoteza. Zbog toga zapisujemo promjenu i ponavljamo provjeru."
         ],
         [
-          "Ponovite test s istim pitanjima",
-          "Zabilježite datum, jezik i formulaciju pitanja, primjerice „što ponuditelj treba uključiti u redizajn weba bez gubitka SEO-a?”. Spremite koji je URL prikazan kao izvor i na koji dio tvrdnje se odnosio. Jedan ručni test može varirati po sesiji, tržištu ili formulaciji. Tražite ponovljiv signal i koristite ga da ojačate dijelove članka kojima nedostaje konkretnog objašnjenja."
+          "Primjer koji kupcu daje nešto što može izračunati",
+          "Uzmimo ilustrativnu usporedbu dviju ponuda za poslovni web. Ponuda A ima izradu od 1.800 eura i održavanje od 40 eura mjesečno. Ponuda B ima izradu od 1.200 eura i održavanje od 75 eura mjesečno. Kroz 24 mjeseca A iznosi 2.760 eura, a B 3.000 eura. To su izmišljeni iznosi za prikaz postupka, bez domene, hostinga, poreza i dodatnih radova.\n\nRačun otvara sljedeća pitanja. Uključuje li održavanje sigurnosne kopije i vraćanje weba nakon problema? Koliko uredničkih izmjena dobivate? Tko plaća obnovu licence? Možete li preuzeti web kad završite suradnju? Uz račun objasnite da se dvije ponude mogu pošteno usporediti tek kad znate opseg svake.\n\nČitatelj sada ima formulu i popis pitanja za ponuđača. Isti postupak može primijeniti na svoje ponude. Ako navodite stvarni cjenik, povežite ponuđača, datum provjere, valutu, porezni tretman i uključen opseg."
+        ],
+        [
+          "Složite odlomak tako da zadrži smisao kad ga netko citira",
+          "Na početku odjeljka napišite izravan odgovor i odmah navedite uvjet pod kojim vrijedi. Za hotelski primjer to može glasiti ovako. Hotel često može zadržati postojeći rezervacijski sustav uz novi web ako ponuđač sustava podržava poveznicu ili ugradnju. Prije odluke treba provjeriti podržani način povezivanja, mobilni prikaz i prijenos odabranog jezika.\n\nU nastavku pokažite postupak. Gost odabere termin na stranici hotela, otvori rezervacijski sustav, pregleda cijenu i potvrdi rezervaciju. Navedite tko potvrđuje raspoloživost i gdje hotel provjerava primitak. Ako stvarna integracija ne prenosi termin, objasnite da ga gost mora ponovno odabrati.\n\nNaslov odjeljka neka odgovara pitanju koje obrađujete. Fotografiju ili screenshot popratite tekstom koji objašnjava što se na njemu vidi i iz kojeg je sustava. Čitatelj treba moći razumjeti bitan uvjet i kada mu uređaj ne prikaže sliku."
+        ],
+        [
+          "Što možete objaviti kao dokaz vlastitog rada",
+          "Primjer iz vlastitog rada ima najveću vrijednost kad čitatelju otkriva postupak. Uz dopuštenje klijenta pokažite početni problem, što ste točno promijenili, datum mjerenja i rezultat. Ako navodite rast upita, objasnite kako ste brojili upite i jesu li u međuvremenu krenule reklame ili sezona.\n\nDok nemate takav slučaj, možete objaviti demonstraciju. Uzmite vlastiti probni web, objasnite postavke i pokažite kako ste provjerili jednu funkciju. Jasno označite da je riječ o demonstraciji. Koristan primjer može biti provjera obrasca nakon promjene domene ili usporedba mobilnog toka rezervacije prije i nakon izmjene.\n\nPotpis autora i datum stvarne dopune daju čitatelju kontekst. U tekst dodajte ono što ste dopunili i na temelju kojeg izvora. Time sljedeći čitatelj lakše provjerava vrijedi li objašnjenje i za njegov slučaj."
+        ],
+        [
+          "Kako zaslužiti spominjanje izvan vlastite domene",
+          "Pogledajte gdje potencijalni kupci već traže stručne odgovore. Partner koji isporučuje rezervacijski sustav možda ima stranicu s izvođačima integracija. Strukovna udruga može trebati primjer usporedbe web ponuda. Lokalni poslovni portal može tražiti praktično objašnjenje održavanja.\n\nPripremite materijal koji odgovara toj publici i objasnite uredniku što čitatelj iz njega dobiva. Ako postoji stvarna suradnja, pitajte partnera želi li objaviti opis zajedničkog rada. Podatke o studiju, uslugama i poveznici održavajte točnima i na profilima koje već koristite.\n\nKod plaćene objave provjerite publiku, urednički postupak, oznaku sponzorstva i mogućnost mjerenja dolazaka. Trošak procjenjujte kroz relevantne posjete i upite. Obećanje određenog broja AI preporuka traži objašnjivu metodu mjerenja i dokaz."
+        ],
+        [
+          "Lokalizirajte pitanje i primjer za tržište",
+          "Slovenski kupac traži ponudbu za izdelavo spletne strani. Vlasnik smještaja u Albaniji možda prvo mora odlučiti između obrasca i rezervacijskog sustava. Napravite provjeru na jeziku tog kupca i sačuvajte izvornu formulaciju. Ista tvrtka može dobivati različite izvore za englesko i lokalno pitanje.\n\nSvaki prevedeni članak treba imati stabilnu adresu, razumljiv lokalni tekst i povezane jezične alternative. Dostupnost cijelog članka provjerite bez cookieja. Za cijene i ugovorne primjere navedite tržište i pretpostavke. Tvrdnju o lokalnom poslovanju potkrijepite stvarnim podacima o tvrtki.\n\nZa prvi krug odaberite jedno tržište i tri kupčeva pitanja. Kad postupak možete ponoviti i objasniti rezultate, proširite ga na drugi jezik. Tako ćete ustanoviti treba li drugoj publici drugačiji primjer ili dodatno objašnjenje."
+        ],
+        [
+          "Od citata do stvarnog poslovnog upita",
+          "Vodite tri evidencije. Prva sadrži AI odgovore i citirane adrese. Druga dolaske na web prema izvoru, odredišnoj stranici i zemlji kada su podaci dostupni. Treća bilježi stvarno primljene upite, ponude i poslove. Za spajanje poslovnog puta koristite podatke kojima raspolažete uz odgovarajući pristanak.\n\nU GA4 otvorite Traffic acquisition i odaberite Session source / medium. Pregledajte izvore koji su stvarno zabilježeni, primjerice chatgpt.com ili perplexity.ai. U Explore možete povezati odredišnu stranicu s događajem uspješnog slanja obrasca. Provjerite da se taj događaj bilježi nakon potvrđenog primitka, jer klik gumba može završiti pogreškom.\n\nGoogleovi AI prikazi ulaze i u opće podatke web pretraživanja u Search Consoleu prema službenoj dokumentaciji. U Bingu pregledajte AI Performance ako je dostupan na vašem računu i provjerite definiciju svake metrike. Ručni test, posjet i primljeni upit mjerite svaki svojim zapisom.\n\nDio prometa izgubi podatak o izvoru. Izravni promet zato ostavite kao izravni. U obrazac možete dodati neobavezno pitanje gdje je osoba čula za vas. Odgovor kupca pomaže razumjeti put, uz uobičajenu mogućnost pogrešnog sjećanja."
+        ],
+        [
+          "Kako ponoviti test i odlučiti što mijenjati",
+          "Napravite početnih deset pitanja i ponovite ih tri puta tijekom prvog tjedna, svaki put u novoj sesiji. Zadržite servis, tržište i formulaciju. Ako u 30 izvršenih testova imate šest citata, vaš rezultat za taj uzorak je 6 / 30, odnosno 20%. Taj postotak opisuje samo odabrana pitanja i testove.\n\nOdaberite jednu stranicu kojoj nedostaje važan odgovor. Zapišite točan odlomak, objavite izmjenu i provjerite produkcijsku adresu. Nakon toga ponovite ista pitanja idući tjedan i za četiri tjedna. Usporedite i dvije završene skupine od 28 dana u analitici, uz napomenu o reklamama, sezoni i drugim većim izmjenama.\n\nAko se citati ponavljaju, a posjeta nema, pregledajte daje li odgovor razlog za otvaranje izvora. Ako posjete postoje, a upiti izostaju, provjerite odgovara li publika vašoj usluzi i može li lako zatražiti pomoć. Ako upiti stižu, ali se ne kvalificiraju, dopunite opis opsega i uvjeta suradnje."
+        ],
+        [
+          "Što napraviti kroz sljedećih mjesec dana",
+          "Prva dva dana posvetite trima kupčevim pitanjima, početnim odgovorima i provjeri javne dostupnosti odgovarajućih stranica. Do kraja prvog tjedna odaberite jednu dopunu koja daje jasan odgovor i primjer. Drugi tjedan provjerite događaj slanja upita i pripremite jedan materijal koji bi relevantan partner mogao koristiti.\n\nTreći tjedan ponovite pitanja i pregledajte citirane izvore. Četvrti tjedan usporedite zapis s početnim stanjem i odlučite koji odgovor vrijedi dalje razvijati. Za svaku provedenu radnju zapišite vrijeme i trošak. Mali broj rezultata traži dulje praćenje, a zapis čuva razlog zbog kojeg ste nešto promijenili.\n\nPredložak u nastavku možete kopirati u tablicu i koristiti bez dodatnog alata. Ako želite našu procjenu, pošaljite javnu adresu jedne važne stranice, tržište i tri pitanja kupaca. Na tome možemo temeljiti razgovor o tehničkom SEO-u i sadržaju."
+        ],
+        [
+          "Treba li vam llms.txt, posebna shema ili prijava na sve servise?",
+          "Google u dokumentaciji za AI značajke navodi da posebna AI datoteka ili dodatna schema oznaka nije uvjet za prikaz. Koristite strukturirane podatke koji točno opisuju vidljiv sadržaj. Dodatnu datoteku procijenite prema konkretnom servisu i njegovoj dokumentaciji.\n\nSitemap pomaže otkriti javne adrese. IndexNow obavještava podržane tražilice o novoj, promijenjenoj ili uklonjenoj adresi. Svaka tražilica zatim odlučuje kako će obraditi sadržaj. Za prvi radni dan prioritet su dostupnost važne stranice, odgovor koji kupac može provjeriti i početni zapis rezultata."
         ]
       ],
       "links": [
+        [
+          "Preuzmite CSV predložak za AI provjere",
+          "/assets/resources/ai-visibility-worksheet.csv"
+        ],
         [
           "Kako provjeriti je li stranica u Googleovu indeksu",
           "/blog/zasto-web-stranica-nije-na-googleu"
@@ -338,54 +374,128 @@
       ],
       "sources": [
         [
-          "Google Search Central — AI features and your website",
+          "Google Search Central · AI features and your website",
           "https://developers.google.com/search/docs/appearance/ai-features"
         ],
         [
-          "Google Search Central — generative AI optimisation guide",
-          "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-        ],
-        [
-          "OpenAI — crawler documentation",
+          "OpenAI · crawler documentation",
           "https://developers.openai.com/api/docs/bots"
         ],
         [
-          "Microsoft Bing — AI Performance reporting",
-          "https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/"
+          "Perplexity · crawler documentation",
+          "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+        ],
+        [
+          "Google Analytics · Traffic acquisition",
+          "https://support.google.com/analytics/answer/12923437"
+        ],
+        [
+          "IndexNow · FAQ",
+          "https://www.indexnow.org/faq"
         ]
       ],
-      "meta_description": "Pripremite web za Googleove AI rezultate, ChatGPT Search i Bing. Provjerite pristup, obogatite odgovor dokazima i pratite citirane URL-ove i upite."
+      "meta_description": "Pripremite web za Googleove AI rezultate, ChatGPT Search i Bing. Provjerite pristup, obogatite odgovor dokazima i pratite citirane URL-ove i upite.",
+      "modified": "2026-11-30",
+      "table": {
+        "caption": "Predložak za mjerenje AI vidljivosti",
+        "columns": [
+          "Polje",
+          "Što upisati"
+        ],
+        "rows": [
+          [
+            "Kontekst",
+            "Datum, servis, jezik, tržište i doslovno pitanje"
+          ],
+          [
+            "Rezultat",
+            "Izvršeno ili neizvršeno, naziv spomenute tvrtke, preporuka i citirani URL"
+          ],
+          [
+            "Izvor",
+            "Koju odluku citirani izvor pomaže donijeti"
+          ],
+          [
+            "Promjena",
+            "Postojeći odlomak, objavljena dopuna i datum objave"
+          ],
+          [
+            "Poslovni ishod",
+            "Posjeti, potvrđeni upiti, kvalificirani upiti, ponude i poslovi"
+          ],
+          [
+            "Ponovna provjera",
+            "Isto pitanje idući tjedan i nakon četiri tjedna"
+          ]
+        ]
+      }
     },
     "en": {
-      "title": "How to make a website eligible for citations in AI search",
-      "summary": "Start with an accessible page that gives a complete, verifiable answer. The example below turns a vague claim about website costs into a source someone can use, then shows how to distinguish citations from visits and enquiries.",
+      "title": "AI search visibility · a practical guide to citations",
+      "summary": "Check crawler access, turn customer questions into useful answers and measure the journey from citations to enquiries. Includes a worked cost comparison, a tracking worksheet and a first-month plan.",
       "sections": [
         [
-          "Check eligibility with each platform",
-          "Google says pages eligible for its AI search features need to be indexed and eligible for a snippet in Search. OpenAI documents OAI-SearchBot for ChatGPT Search and GPTBot separately for its other crawling purpose. Microsoft Bing offers AI Performance reports on supported surfaces when data is available. Check the actual page’s status, index controls and server access alongside robots.txt. A working visit from your own browser alone does not establish crawler access."
+          "Start with a decision your customer needs to make",
+          "A small hotel already has a booking system. Its owner wants a new website in three languages and needs to know whether existing reservations can stay where they are. A useful answer explains the supported connection, what happens when a guest leaves the hotel website, and who tests the dates and language passed into the booking flow.\n\nCollect ten questions from enquiries, sales calls and support messages. For each, record the decision, the customer's existing situation and the evidence they need. Someone buying maintenance may need to know who controls the domain and whether a backup can be restored. Someone buying a website needs to compare the cost over two years. Pick three recurring questions and map each to an existing page."
         ],
         [
-          "Write a claim somebody else can verify",
-          "Consider the question “How much does a small business website cost?”. An explanation becomes useful when it says which scope it describes, what is paid up front, what recurs, and how two totals are calculated. Cite the supplier and date for public prices. Label sample quotes and state what they exclude. A page with a worked calculation and clear boundaries can be reused by a buyer even if they arrive directly."
+          "Decide what you will count as visibility",
+          "A brand mention, a supplier recommendation and a citation to your article answer different measurement questions. A guide can be cited while its author receives no supplier recommendation. A company can be named with an inaccurate description of its services.\n\nOpen a fresh conversation with web search enabled. Ask the customer's question and record the service, date, language, intended market, exact prompt, recommended suppliers and cited URLs. Open the citations to establish what they support. Mark a test as unexecuted if login, a security check or a missing response prevents inspection. Keep those rows outside the denominator when calculating results."
         ],
         [
-          "Give the source a stable, readable home",
-          "Put the short answer near the start and give each supporting question its own heading. Keep critical evidence available as HTML rather than only in pictures or behind an interaction. Link to documentation the reader can check and add a precise description to each example. Publish each language version on its own URL and use reciprocal alternates where appropriate. Google says special schema and llms.txt are unnecessary for its AI search features."
+          "Check whether the article is publicly readable",
+          "Open the exact article URL in a private browser window. Read the full answer without signing in. If the important explanation sits inside an account, prepare an appropriate public version describing the process and its limits.\n\nIn the browser's Network panel, reload the page and inspect the main document. A 200 response is the first check. Open the page source and search for a distinctive sentence from the middle of the article. If it is absent, ask a developer to inspect crawler access and rendering. JavaScript use alone does not establish a fault.\n\nUse Search Console URL Inspection for that same address. Check the indexed status, Google's selected canonical and the live test. The live test describes current access. The indexed status answers a separate question. Investigate an unexpected canonical before rewriting the article."
         ],
         [
-          "Provide experience you can substantiate",
-          "Show a before-and-after process you can independently verify, for example the original URL, redirect status, final URL and inspection date from your own migration. Explain the decision that led to it, the test and the limitations. A fictional illustration can clarify a concept if labelled. Avoid turning a redirect check into a claim about a client’s revenue or assuming citation proves the answer supported your conclusion."
+          "Check crawler rules and the firewall separately",
+          "Open your domain's /robots.txt and review rules affecting the public article. OpenAI documents OAI-SearchBot for search and GPTBot for potential model training. Each setting can be managed independently. Perplexity documents PerplexityBot for search discovery. The official references are linked below.\n\nSave the current rules before editing them and preserve the intended restrictions on private paths. A public Allow rule cannot remove a firewall challenge. In Cloudflare security events, inspect the article path, request time and action taken. Establish whether a verified crawler was challenged or blocked.\n\nA User-Agent name can be copied by another client. Use verified bot identity or official published IP information when scoping an exception. Recheck actual traffic after the change. A request you send with a bot name tests how a rule behaves, while remaining your own request."
         ],
         [
-          "Keep citations separate from business results",
-          "In Bing AI Performance look at cited URLs and available grounding queries or topic summaries. Google Search Console aggregates traffic from its AI search features into Web reporting, so changes there do not isolate their impact. Analytics can count some identifiable referrals when a referrer or tagged link is available. Record received enquiries separately. A citation, a visit and an enquiry each measure a different step."
+          "Read the sources that already appear in answers",
+          "Run the three buyer questions and open every citation. Record the decision each source helps with. A supplier's pricing page might show the recurring charge clearly. A competitor's guide might explain termination terms. Product documentation may directly answer the integration question.\n\nFind the corresponding explanation on your own page. Could the reader calculate something, check a condition or choose an option from it? Record any answer already present. Add a missing explanation where it belongs. Create a separate article when the question needs enough space to deserve its own treatment.\n\nA citation establishes which source appeared in that response. The reason for selection remains a hypothesis. Recording the edit and repeating the test is how you examine that hypothesis."
         ],
         [
-          "Run a repeatable check over time",
-          "Pick a set of real buyer questions and record the wording, market, language, date, cited URL and claim it supported. Repeat under comparable conditions. Results can vary between sessions. Use repeated observations and first-party reporting where available. If a pricing article is cited for a numerical example, keep that example current and review whether it also sends qualified visitors to the relevant service."
+          "A worked example a reader can use immediately",
+          "Consider two fictional offers for a business website. Offer A charges €1,800 for the build and €40 a month for maintenance. Offer B charges €1,200 and €75 a month. Over 24 months, A totals €2,760 and B totals €3,000. These invented figures demonstrate the calculation and exclude hosting, domain registration, taxes and additional work.\n\nNow inspect the scope. Does maintenance include tested backups and restoration? How many content changes are included? Who renews paid licences? Can the customer take the website elsewhere? The total becomes useful when the buyer understands what each offer includes.\n\nPublish the assumptions beside the calculation. When citing an actual price list, link the supplier and identify the checking date, currency, tax treatment and included work. A reader should be able to repeat your calculation using their own quote."
+        ],
+        [
+          "Write an answer that keeps its meaning when quoted",
+          "Begin the section with a direct answer and its operating condition. For the hotel example, explain that an existing booking system can often be retained when its supplier supports a link or an embed. The connection method, mobile layout and language handling need checking before committing to the work.\n\nThen show the guest's journey. The guest selects dates, opens the booking engine, reviews the price and confirms. Identify where availability is confirmed and where the hotel receives the booking. If the integration cannot pass dates, say that the guest must choose them again.\n\nUse a heading that names the decision. Explain important screenshot findings in text, including the system and context shown. The reader needs to understand the condition even when the image fails to load."
+        ],
+        [
+          "Publish evidence from work you can explain",
+          "With the customer's permission, describe the original problem, the exact change, the measurement dates and the result. If you report more enquiries, explain how you counted them and whether advertising or seasonal demand changed during that period.\n\nYou can also publish a labelled demonstration on your own test site. Show the settings and the steps used to verify one function. A form test after a domain change or a mobile booking journey can teach a reader something practical. Keep demonstration results clearly identified.\n\nName the author and date substantive updates. Explain what changed and which evidence supports the update. That gives the next reader a way to judge whether the example applies to their setup."
+        ],
+        [
+          "Earn useful coverage outside your own website",
+          "Find places where buyers already ask for help. A booking platform may maintain an integration partner directory. A professional association may need a practical guide to comparing website proposals. A business publication may want an explanation of what maintenance includes.\n\nPrepare something that serves that audience. Explain to the editor what the reader will be able to do after using it. Where a real partnership exists, ask whether the partner would like to describe the shared work. Keep your public profiles accurate about services, location and how to contact you.\n\nFor paid coverage, inspect the audience, editorial process, sponsorship disclosure and referral measurement. Judge the expense through relevant visits and enquiries. A promise of AI recommendations needs an inspectable measurement method and supporting evidence."
+        ],
+        [
+          "Adapt the question to the market",
+          "A Slovenian buyer may ask what a website proposal should include. An accommodation owner in Albania may first need to choose between an enquiry form and online booking. Test the question in that customer's language and retain its original wording. English and local-language questions can surface different sources.\n\nGive each language version a stable URL, locally readable examples and appropriate language alternatives. Check public access without saved cookies. State the market and assumptions behind prices and contracts. Describe the company's actual operating location.\n\nBegin with one market and three questions. Expand when you can repeat the process and explain the observations. The next audience may need a different example or an extra explanation."
+        ],
+        [
+          "Connect citations to visits and actual enquiries",
+          "Keep a record of AI answers and cited pages, a record of website visits by source and landing page, and a record of received enquiries, proposals and agreed work. Connect the journey using information available with appropriate consent.\n\nIn GA4, open Traffic acquisition and select Session source / medium. Inspect recorded sources such as chatgpt.com or perplexity.ai. An Explore report can connect landing pages to a successful enquiry event. Verify that the event fires after confirmed submission, since a button click can still produce an error.\n\nGoogle's documentation includes AI feature traffic in overall Web performance reporting. In Bing, inspect AI Performance where available and read the definition of each metric. Treat a manual citation observation, a visit and an enquiry as distinct records.\n\nSome visits lose referral information. Keep direct traffic labelled as direct. An optional form question asking where the customer heard about you can add context, with the usual limits of human recall."
+        ],
+        [
+          "Repeat the test and choose the next edit",
+          "Create ten initial questions and repeat them three times during the first week in fresh sessions. Retain the service, market and wording. Six citations across 30 executed tests give a 20% citation rate for that particular sample. Record the underlying count with the percentage.\n\nChoose one page missing an important answer. Record the original passage, publish the edit and inspect the production URL. Repeat the same questions the following week and four weeks later. Compare two completed 28-day analytics periods and note advertising, seasonal changes and other substantial edits.\n\nRepeated citations with few visits suggest reviewing what a reader gains by opening the source. Visits without enquiries suggest checking audience fit and the contact path. Enquiries that do not fit your services suggest clarifying scope and working requirements."
+        ],
+        [
+          "A practical first month",
+          "Use the first two days to select three buyer questions, record initial answers and inspect access to the corresponding pages. By the end of week one, publish one useful explanation with a worked example. In week two, verify enquiry tracking and prepare one resource a relevant partner could use.\n\nRepeat the questions in week three and examine the sources. In week four, compare the record with the baseline and decide which explanation deserves further work. Record time and spending. Small samples need longer observation, and the change log preserves the reason for each edit.\n\nCopy the worksheet below into a spreadsheet. If you want our assessment, send one important public page, the intended market and three customer questions. Those give us a concrete starting point for discussing technical SEO and content."
+        ],
+        [
+          "Do you need llms.txt, special schema or more submissions?",
+          "Google's AI feature documentation says a special AI file or additional schema is not an eligibility requirement. Use structured data that accurately describes the visible page. Assess additional files against the documentation of the particular service you want to support.\n\nA sitemap helps discover public addresses. IndexNow notifies participating search engines about added, changed and removed URLs. Each engine then decides how to process the page. For your first day of work, focus on a readable public page, an answer a buyer can verify and a recorded baseline."
         ]
       ],
       "links": [
+        [
+          "Download the AI visibility tracking CSV",
+          "/assets/resources/ai-visibility-worksheet.csv"
+        ],
         [
           "Check why a page is missing from Google",
           "/en/blog/why-website-not-showing-on-google"
@@ -401,24 +511,62 @@
       ],
       "sources": [
         [
-          "Google Search Central — AI features and your website",
+          "Google Search Central · AI features and your website",
           "https://developers.google.com/search/docs/appearance/ai-features"
         ],
         [
-          "Google Search Central — generative AI optimisation guide",
-          "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-        ],
-        [
-          "OpenAI — crawler documentation",
+          "OpenAI · crawler documentation",
           "https://developers.openai.com/api/docs/bots"
         ],
         [
-          "Microsoft Bing — AI Performance reporting",
-          "https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/"
+          "Perplexity · crawler documentation",
+          "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+        ],
+        [
+          "Google Analytics · Traffic acquisition",
+          "https://support.google.com/analytics/answer/12923437"
+        ],
+        [
+          "IndexNow · FAQ",
+          "https://www.indexnow.org/faq"
         ]
       ],
       "slug": "website-visibility-in-ai-search",
-      "meta_description": "Improve website eligibility for citations in AI search. Check Google, OAI-SearchBot and Bing requirements, publish evidence and measure citations and visits."
+      "meta_description": "Improve website eligibility for citations in AI search. Check Google, OAI-SearchBot and Bing requirements, publish evidence and measure citations and visits.",
+      "modified": "2026-11-30",
+      "table": {
+        "caption": "AI visibility measurement worksheet",
+        "columns": [
+          "Field",
+          "What to record"
+        ],
+        "rows": [
+          [
+            "Context",
+            "Date, service, language, market and exact question"
+          ],
+          [
+            "Result",
+            "Executed or unexecuted, brand mention, recommendation and cited URL"
+          ],
+          [
+            "Source",
+            "The decision the cited page helps the reader make"
+          ],
+          [
+            "Edit",
+            "Original passage, published change and publication date"
+          ],
+          [
+            "Business outcome",
+            "Visits, received enquiries, qualified enquiries, proposals and projects"
+          ],
+          [
+            "Retest",
+            "Same question the following week and four weeks later"
+          ]
+        ]
+      }
     },
     "modified": "2026-11-22"
   },

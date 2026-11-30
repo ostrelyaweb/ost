@@ -191,7 +191,7 @@ def render_guide(root, origin, slug, lang, entry, locales, guides):
             f'<p><a href="{escape(download_path)}" download data-guide-action="redirect-map">{escape(case["download_label"])}</a></p>'
             '</section>'
         )
-    modified = entry.get("modified", "2026-11-12")
+    modified = guide.get("modified", entry.get("modified", "2026-11-12"))
     published = (entry.get("published", "2026-08-27") if lang in {"hr", "en"}
                  else entry.get("regional_published", "2026-11-12"))
     sources = guide.get("sources", entry["en"].get("sources", ()))
