@@ -15,7 +15,14 @@ from regional_site import read_regions, region_alternates, region_content, regio
 from work_site import WORK_INDEX, read_projects, render_work, work_routes
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = {"/": "index.html", "/services/": "services.html", "/about/": "about.html", "/journal/": "journal.html"}
+PAGES = {
+    "/": "index.html",
+    "/services/": "services.html",
+    "/pricing/": "pricing.html",
+    "/refunds/": "refunds.html",
+    "/about/": "about.html",
+    "/journal/": "journal.html",
+}
 PAGE_ALIASES = {"/index.html": "/", "/work": WORK_INDEX}
 for route, template in PAGES.items():
     if route != "/":
@@ -146,6 +153,10 @@ def render_page(root, origin, path, content=None, article=None):
                        "Ostrelya is an independent studio for web design, development and visual identity. We build, redesign and maintain websites for teams across Southeast Europe.", HERO),
         "services.html": ("Web Development, SEO & Web Design | Ostrelya Studio",
                           "Web development, technical SEO and website maintenance for teams in Southeast Europe. Explore website design, visual identity and CMS support.", HERO),
+        "pricing.html": ("Pricing — Website Design, Development & Maintenance | Ostrelya Studio",
+                         "Transparent pricing for Ostrelya Studio web design, development, SEO and website maintenance packages across Southeast Europe and internationally.", HERO),
+        "refunds.html": ("Refund & Cancellation Policy | Ostrelya Studio",
+                         "Clear refund, milestone cancellation and retainer terms for Ostrelya Studio web design, development, SEO and maintenance services.", HERO),
         "about.html": ("About Ostrelya — Independent Web Design Studio",
                        "Meet Ostrelya, an independent studio designing brand identities and building websites for teams across Southeast Europe.", HERO),
         "journal.html": ("Journal — Design and Web Development Notes | Ostrelya",
@@ -336,6 +347,17 @@ def build_public(root, output, origin):
 
     rendered_pages = "\n".join(pages.values())
     assets = root / "assets"
+    asset_refs = "\n".join((
+        rendered_pages,
+        (root / "styles.css").read_text(encoding="utf-8"),
+        (root / "script.js").read_text(encoding="utf-8"),
+        *(
+            asset_file.read_text(encoding="utf-8", errors="ignore")
+            for asset_file in assets.rglob("*")
+            if asset_file.is_file() and asset_file.suffix.lower() in {".css", ".html", ".js", ".json"}
+        ),
+    ))
+    image_types = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
     for source in assets.rglob("*"):
         relative = source.relative_to(root)
         if (not source.is_file() or assets not in source.resolve().parents
@@ -345,6 +367,10 @@ def build_public(root, output, origin):
             continue
         if relative.parts[1] == "uploads" and ('/' + quote(relative.as_posix()) + '"') not in rendered_pages:
             continue
+        if len(relative.parts) == 2 and source.suffix.lower() in image_types:
+            asset_path = "/" + quote(relative.as_posix())
+            if asset_path not in asset_refs and relative.as_posix() not in asset_refs:
+                continue
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix == ".html":

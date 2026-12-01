@@ -4501,10 +4501,13 @@ body:has(.editorial-dialog[open]) {
   align-items: center;
   gap: .5rem;
   min-height: 44px;
-  color: inherit;
+  color: #fafaff;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: .22em;
+}
+.hero-services-link:hover {
+  color: #ddd0ff;
 }
 .services-project-paths {
   grid-column: 1 / -1;
@@ -4789,4 +4792,296 @@ body:has(.editorial-dialog[open]) {
 .enquiry-dialog p a, .regional-privacy-link a {
   text-decoration: underline;
   text-underline-offset: .2em;
+}
+
+/* Pricing & Refunds pages */
+.pricing-packages {
+  padding-block: clamp(2.3rem, 5.4vw, 5rem) clamp(2.5rem, 5.5vw, 5.5rem);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1px;
+  border: 1px solid var(--editorial-rule);
+  background: var(--editorial-rule);
+}
+
+.pricing-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.2rem;
+  padding: clamp(1.25rem, 2.8vw, 2.2rem);
+  background: var(--editorial-paper);
+}
+
+.pricing-card-featured {
+  background: #f3efff;
+}
+
+@media (min-width: 960px) {
+  .pricing-card-wide {
+    grid-column: span 2;
+  }
+}
+
+.pricing-tier-label {
+  color: #514d62;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+
+.pricing-card h3 {
+  margin-top: .35rem;
+  font: 700 clamp(1.5rem, 2.5vw, 2.1rem)/1.1 var(--font-display);
+  letter-spacing: -.035em;
+}
+
+.pricing-amount {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  margin-top: .7rem;
+}
+
+.pricing-price {
+  font: 700 clamp(1.9rem, 3.2vw, 2.65rem)/1 var(--font-display);
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--editorial-ink);
+}
+
+.pricing-term {
+  color: #514d62;
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.pricing-summary {
+  margin-top: .65rem;
+  color: #474650;
+  font-size: .94rem;
+  line-height: 1.48;
+}
+
+.pricing-features {
+  display: grid;
+  align-content: start;
+  gap: .45rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--editorial-rule);
+  color: #474650;
+  font-size: .88rem;
+}
+
+.pricing-features li {
+  padding-inline-start: .75rem;
+  border-inline-start: 2px solid #a689de;
+}
+
+.pricing-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #bdb9ca;
+  background: #ffffff;
+  color: var(--editorial-ink);
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.pricing-card-featured .pricing-cta {
+  border-color: transparent;
+  background: #ddd0ff;
+  color: #21183b;
+}
+
+.pricing-cta:hover {
+  border-color: var(--editorial-violet);
+  background: #eee8fb;
+}
+
+.pricing-card-featured .pricing-cta:hover {
+  background: #e8ddff;
+}
+
+.pricing-addons {
+  padding-block: clamp(2.2rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5.8rem);
+  border-top: 1px solid var(--editorial-rule);
+}
+
+.pricing-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(620px, 80vh);
+  container-type: inline-size;
+  border: 1px solid var(--editorial-rule);
+  background: var(--editorial-paper);
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+  line-height: 1.5;
+  --label-1: "Item";
+  --label-2: "What is included";
+  --label-3: "Rate";
+}
+
+.pricing-table caption {
+  padding: .85rem 1rem;
+  text-align: start;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #514d62;
+  border-bottom: 1px solid var(--editorial-rule);
+}
+
+.pricing-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: #eee8fb;
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: .9rem 1rem;
+  border-bottom: 1px solid var(--editorial-rule);
+  vertical-align: top;
+}
+
+.pricing-table thead th {
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #21183b;
+}
+
+.pricing-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--editorial-paper);
+  font-weight: 800;
+  color: var(--editorial-ink);
+  white-space: nowrap;
+}
+
+.pricing-table tbody td:last-child {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--editorial-ink);
+}
+
+.pricing-table tbody tr:last-child th,
+.pricing-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@container (width < 600px) {
+  .pricing-table,
+  .pricing-table thead,
+  .pricing-table tbody,
+  .pricing-table tr,
+  .pricing-table th,
+  .pricing-table td {
+    display: block;
+  }
+
+  .pricing-table thead {
+    display: none;
+  }
+
+  .pricing-table tbody tr {
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--editorial-rule);
+  }
+
+  .pricing-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .pricing-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #eee8fb;
+    color: #21183b;
+    white-space: normal;
+  }
+
+  .pricing-table th,
+  .pricing-table td {
+    border-bottom: 0;
+    padding: .55rem .9rem;
+  }
+
+  .pricing-table td:nth-child(2)::before {
+    content: var(--label-2) ": ";
+    font-weight: 800;
+    color: #514d62;
+  }
+
+  .pricing-table td:nth-child(3)::before {
+    content: var(--label-3) ": ";
+    font-weight: 800;
+    color: #514d62;
+  }
+}
+
+.pricing-inline-link,
+.pricing-faq .services-detail a {
+  color: var(--editorial-violet);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.pricing-faq {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-top: clamp(1.75rem, 3.5vw, 3rem);
+  border-top: 1px solid var(--editorial-rule);
+}
+
+.pricing-faq > h2 {
+  margin-bottom: 1.2rem;
+  font-size: clamp(1.65rem, 3.5vw, 2.75rem);
+}
+
+.pricing-faq details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.pricing-faq details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pricing-faq details::details-content {
+    transition: block-size .28s ease-in-out, content-visibility .28s allow-discrete, display .28s allow-discrete;
+  }
+}
+
+.refunds-page .content-intro {
+  margin-bottom: 1.75rem;
+}
+
+.page-refunds .editorial-contact > .page-container > p,
+.page-pricing .editorial-contact > .page-container > p {
+  max-width: 48ch;
+  margin-top: .85rem;
+  color: #d6d3e3;
 }

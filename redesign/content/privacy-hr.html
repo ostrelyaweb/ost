@@ -1,16 +1,19 @@
-    <p class="privacy-draft"><strong>Pravni podaci u dopuni.</strong> Puni pravni naziv i adresa voditelja obrade te pojedinosti o pružatelju e-pošte, rokovima čuvanja i eventualnim međunarodnim prijenosima podataka još se potvrđuju.</p>
+    <section id="controller" aria-labelledby="privacy-controller">
+      <h2 id="privacy-controller">Voditelj obrade</h2>
+      <p>Za obradu osobnih podataka na stranici <strong>ostrelya.com</strong> odgovoran je Ostrelya Studio. Za sva pitanja o privatnosti ili ostvarivanje prava pišite na <a href="mailto:hello@ostrelya.com">hello@ostrelya.com</a>.</p>
+    </section>
 
     <section id="contact" aria-labelledby="privacy-contact">
       <h2 id="privacy-contact">Kontakt i projektni upiti</h2>
-      <p>Za pitanja o obradi podataka i ostvarivanje svojih prava pišite Ostrelya Studiju na <a href="mailto:hello@ostrelya.com">hello@ostrelya.com</a>.</p>
-      <p>Pri slanju upita primamo ime, adresu e-pošte, poruku, adresu stranice i jezik obrasca. Cloudflare dostavlja upit u naš poslovni pretinac. Podatke koristimo za odgovor i dogovor o projektu. Ako tražite ponudu ili dogovor o usluzi, obrada služi poduzimanju radnji na vaš zahtjev prije sklapanja ugovora. Na opće upite odgovaramo na temelju legitimnog interesa za poslovnu komunikaciju.</p>
-      <p>Poruke čuvamo dok su potrebne za obradu upita i povezanu komunikaciju. Ako se iz upita razvije projekt, rok ovisi o poslovnom odnosu i primjenjivim zakonskim obvezama. Pružatelj poslovne e-pošte obrađuje podatke potrebne za dostavu i pohranu poruka.</p>
+      <p>Pri slanju upita putem obrasca ili e-pošte primamo vaše ime, adresu e-pošte, poruku, adresu stranice i jezik obrasca. Cloudflare dostavlja upite i prosljeđuje poslovnu e-poštu putem usluge Cloudflare Email Routing u naš pretinac na platformi Google (Gmail).</p>
+      <p>Podatke koristimo za odgovor i dogovor o projektu. Ako zatražite ponudu ili ugovaranje usluge (pogledajte <a href="/pricing/">Cijene</a> i <a href="/refunds/">Uvjete povrata</a>), podatke obrađujemo radi poduzimanja radnji na vaš zahtjev prije sklapanja ugovora. Na opće upite odgovaramo na temelju legitimnog interesa za poslovnu komunikaciju.</p>
+      <p>Opće upite koji ne prerastu u suradnju čuvamo do 12 mjeseci od zadnje poruke. Ako iz upita nastane projekt, poslovnu i računovodstvenu dokumentaciju čuvamo tijekom suradnje i u rokovima propisanim hrvatskim poreznim i računovodstvenim propisima.</p>
     </section>
 
     <section aria-labelledby="privacy-hosting">
-      <h2 id="privacy-hosting">Hosting i sigurnost</h2>
-      <p>Cloudflare pruža hosting za ostrelya.com. Za isporuku stranice i zaštitu od zloupotrebe može obrađivati tehničke podatke zahtjeva, poput IP adrese, vremena zahtjeva i podataka o pregledniku, uključujući ograničavanje ponovljenih slanja obrasca. Naš je legitimni interes osigurati dostupnost i zaštitu stranice. Hostinger je registrar domene. Cloudflareovu procjenu države prema IP adresi prikazujemo kao lokaciju veze u podnožju. Kod VPN-a to može biti država izlazne IP adrese.</p>
-      <p>Ako su uključene određene sigurnosne funkcije, Cloudflare može postaviti kolačiće poput <code>cf_clearance</code> ili <code>__cf_bm</code>. Koji se koriste i koliko traju ovisi o aktivnim postavkama. <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Cloudflareov pregled kolačića</a>.</p>
+      <h2 id="privacy-hosting">Hosting, sigurnost i prijenosi podataka</h2>
+      <p>Cloudflare pruža hosting, isporuku sadržaja i zaštitu od zloupotrebe (uključujući ograničavanje ponovljenih slanja obrasca) za <strong>ostrelya.com</strong> te na temelju legitimnog interesa za dostupnost i sigurnost može obrađivati IP adrese, vrijeme zahtjeva i zaglavlja preglednika. Hostinger je registrar domene. Preglednik prima Cloudflareovu procjenu države prema IP adresi radi prikaza lokacije veze u podnožju; kod VPN-a to odražava državu izlazne IP adrese.</p>
+      <p>Kada Cloudflare ili Google obrađuju podatke izvan Europskog gospodarskog prostora, prijenos se oslanja na važeće zaštitne mehanizme poput okvira EU–US Data Privacy Framework ili standardnih ugovornih klauzula Europske komisije. Ako su uključene određene sigurnosne funkcije, Cloudflare može postaviti nužne sigurnosne kolačiće poput <code>cf_clearance</code> ili <code>__cf_bm</code>. <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Cloudflareov pregled kolačića</a>.</p>
     </section>
 
     <section id="kolacici" aria-labelledby="privacy-cookies">
@@ -19,10 +22,14 @@
       <dl>
         <dt>Odabir jezika</dt>
         <dd>Kad odaberete jezik, kolačić <code>ostrelya-locale</code> pamti vaš izbor do godinu dana i šalje ga webu pri idućem posjetu. Taj odabir možete obrisati u nastavku.</dd>
+        <dt>Odabir analitike</dt>
+        <dd><code>ostrelya-analytics-consent-v1</code> u <code>localStorage</code> pohrani pamti jeste li dopustili ili odbili neobaveznu Google Analytics 4 analitiku do 180 dana.</dd>
+        <dt>Predmemorija lokacije veze</dt>
+        <dd><code>ostrelya-connection-country</code> privremeno u <code>sessionStorage</code> pohrani sprema kod države tijekom sesije kartice kako promjena kartica ne bi ponavljala upite poslužitelju.</dd>
         <dt>Vanguard Room Studio</dt>
-        <dd><code>vanguard-room-studio-v1</code> sprema raspored kad u editoru odaberete spremanje u ovom pregledniku. Raspored ostaje dok ga ne prepišete ili izbrišete podatke stranice u pregledniku.</dd>
+        <dd><code>vanguard-room-studio-v1</code> sprema raspored kad u editoru odaberete spremanje u ovom pregledniku dok ga ne prepišete ili izbrišete podatke stranice.</dd>
         <dt>Prijava u privatni editor</dt>
-        <dd><code>ostrelya-studio-session</code> je oznaka sesije koja se nakon prijave u lokalni editor sprema u preglednik. Sesija vrijedi do odjave ili najviše osam sati.</dd>
+        <dd><code>ostrelya-studio-session</code> sprema oznaku sesije nakon prijave u lokalni editor do odjave ili najviše osam sati.</dd>
       </dl>
       <button type="button" class="privacy-reset" data-reset-locale data-reset-message="Spremljeni odabir jezika je obrisan." data-reset-error="Odabir jezika možete obrisati u postavkama preglednika.">Zaboravi odabir jezika</button>
       <p id="locale-reset-status" role="status"></p>
@@ -30,5 +37,5 @@
 
     <section aria-labelledby="privacy-rights">
       <h2 id="privacy-rights">Vaša prava</h2>
-      <p>Možete zatražiti pristup, ispravak, brisanje ili ograničenje obrade. Kad su ispunjeni uvjeti, imate pravo na prenosivost podataka te pravo prigovora na obradu koja se temelji na legitimnom interesu. Za zahtjeve nam pišite na <a href="mailto:hello@ostrelya.com">hello@ostrelya.com</a>. Pritužbu možete podnijeti <a href="https://azop.hr/">Agenciji za zaštitu osobnih podataka</a>.</p>
+      <p>Možete zatražiti pristup, ispravak, brisanje ili ograničenje obrade, povući privolu u bilo kojem trenutku te, kad su ispunjeni uvjeti, zatražiti prenosivost podataka ili uložiti prigovor na obradu temeljem legitimnog interesa. Za zahtjeve pišite na <a href="mailto:hello@ostrelya.com">hello@ostrelya.com</a>. Pritužbu možete podnijeti <a href="https://azop.hr/">Agenciji za zaštitu osobnih podataka (AZOP)</a>.</p>
     </section>

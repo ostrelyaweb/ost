@@ -210,10 +210,14 @@ function initProjectEnquiry() {
   const enquiryLinks = document.querySelectorAll('#project-enquiry, [data-project-enquiry]');
   const enquiryDialog = document.getElementById('project-enquiry-dialog');
   if (enquiryDialog) {
+    const messageInput = enquiryDialog.querySelector('textarea[name="message"]');
     for (const link of enquiryLinks) {
       link.addEventListener('click', (event) => {
         if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
         event.preventDefault();
+        if (messageInput && link.dataset.enquiryTopic && (!messageInput.value.trim() || messageInput.value.startsWith('Interested in: '))) {
+          messageInput.value = `Interested in: ${link.dataset.enquiryTopic}\n\n`;
+        }
         enquiryDialog.showModal();
       });
     }

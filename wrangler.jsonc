@@ -5,6 +5,11 @@
   "workers_dev": true,
   "preview_urls": true,
   "keep_vars": true,
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  },
   "triggers": { "crons": ["*/5 * * * *"] },
   "durable_objects": { "bindings": [{ "name": "INDEXNOW", "class_name": "IndexNowPublisher" }] },
   "migrations": [{ "tag": "indexnow-v1", "new_sqlite_classes": ["IndexNowPublisher"] }],

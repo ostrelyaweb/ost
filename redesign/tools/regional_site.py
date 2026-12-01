@@ -354,7 +354,7 @@ def site_chrome(root, *, regional=True, croatian=False):
     footer = source[source.index('<footer class="editorial-footer"'):source.index("</footer>") + len("</footer>")]
     header = header.replace('<header ', '<header lang="en" ', 1)
     footer = footer.replace('<footer ', '<footer lang="en" ', 1)
-    header = header.replace(' aria-current="page"', "").replace('nav-link active"', 'nav-link"')
+    header = header.replace(' aria-current="page"', "").replace('nav-link active"', 'nav-link"').replace('mobile-link active"', 'mobile-link"')
     footer = footer.replace(' aria-current="page"', "")
     if regional:
         header = header.replace('href="/hr/"', 'href="#trzista"').replace(' hreflang="hr"', "")

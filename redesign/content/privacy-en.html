@@ -1,16 +1,19 @@
-    <p class="privacy-draft"><strong>Legal details pending.</strong> The controller’s full legal name and address, email provider, retention periods and any international data transfers are still being confirmed.</p>
+    <section id="controller" aria-labelledby="privacy-controller">
+      <h2 id="privacy-controller">Data controller</h2>
+      <p>Ostrelya Studio is responsible for personal data processed through <strong>ostrelya.com</strong>. For any privacy questions or rights requests, email <a href="mailto:hello@ostrelya.com">hello@ostrelya.com</a>.</p>
+    </section>
 
     <section id="contact" aria-labelledby="privacy-contact">
       <h2 id="privacy-contact">Contact and project enquiries</h2>
-      <p>To ask about data processing or exercise your rights, contact Ostrelya Studio at <a href="mailto:hello@ostrelya.com">hello@ostrelya.com</a>.</p>
-      <p>When you submit the enquiry form, we receive your name, email address, message, page and language. Cloudflare delivers the enquiry to our business inbox. We use the information to reply and discuss your project. If you request a quote or ask to arrange a service, we process your information to take steps at your request before entering into a contract. We handle general enquiries based on our legitimate interest in business communication.</p>
-      <p>We keep messages for as long as needed to handle the enquiry and related communication. If the enquiry becomes a project, retention depends on the business relationship and applicable legal obligations. Our business email provider processes the data needed to deliver and store messages.</p>
+      <p>When you submit the enquiry form or email us, we receive your name, email address, message, the page address and the form language. Cloudflare delivers form submissions and forwards studio email via Cloudflare Email Routing to our business inbox hosted on Google (Gmail).</p>
+      <p>We use this information to reply and discuss your project. If you request a quote or ask to arrange a service (see <a href="/pricing/">Pricing</a> and <a href="/refunds/">Refunds</a>), we process your details to take pre-contractual steps at your request. General enquiries are handled under our legitimate interest in business communication.</p>
+      <p>We keep general enquiries that do not turn into a project for up to 12 months from our last message. If an enquiry leads to a project, project records and invoices are retained for the duration of the engagement and as required by applicable Croatian tax and accounting law.</p>
     </section>
 
     <section aria-labelledby="privacy-hosting">
-      <h2 id="privacy-hosting">Hosting and security</h2>
-      <p>Cloudflare provides hosting for ostrelya.com. It may process request data such as IP addresses, request times and browser information to deliver the site and protect it against misuse, including limiting repeated form submissions. We have a legitimate interest in keeping the site available and secure. Hostinger is the domain registrar. The browser receives Cloudflare’s IP-based country estimate for the connection location shown in the footer. With a VPN, this may be the country of the exit IP address.</p>
-      <p>When certain security features are enabled, Cloudflare may set cookies such as <code>cf_clearance</code> or <code>__cf_bm</code>. Which cookies are used and for how long depends on the active settings. See <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Cloudflare’s cookie reference</a>.</p>
+      <h2 id="privacy-hosting">Hosting, security and transfers</h2>
+      <p>Cloudflare provides hosting, edge delivery and abuse protection (including rate limiting repeated form submissions) for <strong>ostrelya.com</strong>, and may process IP addresses, timestamps and request headers under our legitimate interest in keeping the site available and secure. Hostinger is the domain registrar. The browser also receives Cloudflare’s IP-based country code to display the connection location in the footer; with a VPN, this reflects the exit IP address.</p>
+      <p>Where Cloudflare or Google processes data outside the European Economic Area, transfers rely on applicable safeguards such as the EU–US Data Privacy Framework or European Commission Standard Contractual Clauses. When Cloudflare security features are active, Cloudflare may set strictly necessary security cookies such as <code>cf_clearance</code> or <code>__cf_bm</code>. See <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Cloudflare’s cookie reference</a>.</p>
     </section>
 
     <section id="cookies" aria-labelledby="privacy-cookies">
@@ -19,10 +22,14 @@
       <dl>
         <dt>Language choice</dt>
         <dd>When you select a language, the <code>ostrelya-locale</code> cookie remembers your choice for up to one year and sends it to the site on your next visit. You can clear this preference below.</dd>
+        <dt>Analytics consent choice</dt>
+        <dd><code>ostrelya-analytics-consent-v1</code> stores whether you allowed or declined optional Google Analytics 4 in <code>localStorage</code> for up to 180 days.</dd>
+        <dt>Connection location cache</dt>
+        <dd><code>ostrelya-connection-country</code> temporarily caches the detected country code in <code>sessionStorage</code> during your tab session so switching tabs does not trigger repeat lookups.</dd>
         <dt>Vanguard Room Studio</dt>
-        <dd><code>vanguard-room-studio-v1</code> keeps your layout when you choose to save it in this browser. It stays there until you overwrite it or clear the site’s data in your browser.</dd>
+        <dd><code>vanguard-room-studio-v1</code> keeps your layout when you choose to save it in this browser until overwritten or cleared.</dd>
         <dt>Private editor sign-in</dt>
-        <dd><code>ostrelya-studio-session</code> stores a session token in the browser after sign-in to the local editor. The session lasts until sign-out or for up to eight hours.</dd>
+        <dd><code>ostrelya-studio-session</code> stores a session token in the browser after sign-in to the local editor for up to eight hours.</dd>
       </dl>
       <button type="button" class="privacy-reset" data-reset-locale data-reset-message="Your saved language choice has been cleared." data-reset-error="You can clear your language choice in your browser settings.">Forget my language choice</button>
       <p id="locale-reset-status" role="status"></p>
@@ -30,5 +37,5 @@
 
     <section aria-labelledby="privacy-rights">
       <h2 id="privacy-rights">Your rights</h2>
-      <p>You can request access, correction, erasure or restriction of processing. Where applicable, you can request data portability and object to processing based on legitimate interests. To make a request, email <a href="mailto:hello@ostrelya.com">hello@ostrelya.com</a>. You can also lodge a complaint with the <a href="https://azop.hr/">Croatian Personal Data Protection Agency</a>.</p>
+      <p>You can request access, correction, erasure or restriction of processing, withdraw consent at any time, and—where applicable—request data portability or object to processing based on legitimate interests. To make a request, email <a href="mailto:hello@ostrelya.com">hello@ostrelya.com</a>. You can also lodge a complaint with the <a href="https://azop.hr/">Croatian Personal Data Protection Agency (AZOP)</a>.</p>
     </section>
