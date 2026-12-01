@@ -5080,6 +5080,7 @@ body:has(.editorial-dialog[open]) {
 }
 
 .page-refunds .editorial-contact > .page-container > p,
+.page-terms .editorial-contact > .page-container > p,
 .page-pricing .editorial-contact > .page-container > p {
   max-width: 48ch;
   margin-top: .85rem;

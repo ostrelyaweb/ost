@@ -20,6 +20,7 @@ PAGES = {
     "/services/": "services.html",
     "/pricing/": "pricing.html",
     "/refunds/": "refunds.html",
+    "/terms/": "terms.html",
     "/about/": "about.html",
     "/journal/": "journal.html",
 }
@@ -157,6 +158,8 @@ def render_page(root, origin, path, content=None, article=None):
                          "Transparent pricing for Ostrelya Studio web design, development, SEO and website maintenance packages across Southeast Europe and internationally.", HERO),
         "refunds.html": ("Refund & Cancellation Policy | Ostrelya Studio",
                          "Clear refund, milestone cancellation and retainer terms for Ostrelya Studio web design, development, SEO and maintenance services.", HERO),
+        "terms.html": ("Terms of Service | Ostrelya Studio",
+                       "Terms of Service governing website design, development, SEO, maintenance and digital packages provided by Ostrelya Studio.", HERO),
         "about.html": ("About Ostrelya — Independent Web Design Studio",
                        "Meet Ostrelya, an independent studio designing brand identities and building websites for teams across Southeast Europe.", HERO),
         "journal.html": ("Journal — Design and Web Development Notes | Ostrelya",
